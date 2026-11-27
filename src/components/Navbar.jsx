@@ -56,16 +56,6 @@ export default function Navbar({ onBookClick }) {
               <span>{t.openingHours}</span>
             </span>
           </div>
-
-          <div className="flex items-center gap-5">
-            <a 
-              href={`tel:${GARAGE_INFO.phoneRaw}`} 
-              className="flex items-center gap-1.5 text-white hover:text-garage-blue transition-colors font-semibold"
-            >
-              <Phone className="w-3.5 h-3.5 text-garage-blue" />
-              <span>{GARAGE_INFO.phone}</span>
-            </a>
-          </div>
         </div>
       </div>
 
@@ -118,6 +108,15 @@ export default function Navbar({ onBookClick }) {
                 <Globe className="w-3.5 h-3.5 text-garage-blue" />
                 <span>{language === 'en' ? 'አማርኛ' : 'EN'}</span>
               </button>
+
+              <a
+                href={`tel:${GARAGE_INFO.phoneRaw}`}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-garage-surface hover:bg-garage-elevated text-garage-silver hover:text-garage-blue text-xs font-semibold tracking-wide border border-garage-border hover:border-garage-blue/50 transition-all"
+                title={`Call ${GARAGE_INFO.phone}`}
+              >
+                <Phone className="w-3.5 h-3.5 text-garage-blue" />
+                <span className="whitespace-nowrap">{t.call}</span>
+              </a>
 
               <button
                 onClick={onBookClick}
