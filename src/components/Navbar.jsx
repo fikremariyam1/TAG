@@ -58,18 +58,6 @@ export default function Navbar({ onBookClick }) {
           </div>
 
           <div className="flex items-center gap-5">
-            {/* Language Switcher in Top Bar */}
-            <button
-              onClick={toggleLanguage}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-garage-surface hover:bg-garage-elevated text-garage-silver hover:text-white border border-garage-border transition-colors text-xs font-medium"
-              title="Switch language / ቋንቋ ይቀይሩ"
-            >
-              <Globe className="w-3.5 h-3.5 text-garage-blue" />
-              <span className={language === 'am' ? 'text-garage-blue font-bold' : ''}>
-                {language === 'en' ? 'አማርኛ' : 'English'}
-              </span>
-            </button>
-
             <a 
               href={`tel:${GARAGE_INFO.phoneRaw}`} 
               className="flex items-center gap-1.5 text-white hover:text-garage-blue transition-colors font-semibold"
