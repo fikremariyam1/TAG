@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  body {
+    background-color: #F5F5F3;
+    color: #111315;
+    overflow-x: hidden;
+  }
+
+  /* Headings: Barlow Condensed, 700, italic, uppercase to match the brand logo */
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  /* Flat clean buttons with 4px max border radius and no button glow shadows */
+  button, a.btn {
+    box-shadow: none !important;
+  }
+}
+
+/* Custom automotive UI accents */
+.bg-carbon-mesh {
+  background-color: #0d0f11;
+  background-image: radial-gradient(rgba(10, 140, 255, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.border-metallic {
+  border-color: rgba(191, 195, 199, 0.2);
+}
+
+.text-gradient-silver {
+  background: linear-gradient(180deg, #FFFFFF 0%, #BFC3C7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
