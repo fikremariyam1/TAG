@@ -215,8 +215,7 @@ export const GALLERY_IMAGES = [
     category: "Workshop Facility",
     description: "Service bay with hydraulic lift",
     src: "/images/service_bay.jpg",
-    thumb: "/images/service_bay.jpg",
-    span: "md:col-span-2 md:row-span-2"
+    thumb: "/images/service_bay.jpg"
   },
   {
     id: 2,
@@ -224,44 +223,39 @@ export const GALLERY_IMAGES = [
     category: "Workshop Facility",
     description: "Vehicle holding and service yard",
     src: "/images/workshop_yard.jpg",
-    thumb: "/images/workshop_yard.jpg",
-    span: "md:col-span-1 md:row-span-1"
+    thumb: "/images/workshop_yard.jpg"
   },
   {
     id: 3,
+    title: "Workshop Exterior",
+    category: "Workshop Facility",
+    description: "Workshop building from the road",
+    src: "/images/compound_view.jpg",
+    thumb: "/images/compound_view.jpg"
+  },
+  {
+    id: 4,
     title: "Main Entrance",
     category: "Facility",
     description: "Facility reception and parts entrance",
     src: "/images/facility_entrance.jpg",
-    thumb: "/images/facility_entrance.jpg",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 4,
-    title: "Garage Compound",
-    category: "Facility",
-    description: "Secure perimeter and staging area",
-    src: "/images/compound_view.jpg",
-    thumb: "/images/compound_view.jpg",
-    span: "md:col-span-1 md:row-span-1"
+    thumb: "/images/facility_entrance.jpg"
   },
   {
     id: 5,
-    title: "Aerial View",
-    category: "Yard & Compound",
-    description: "Elevated compound overview",
-    src: "/images/aerial_compound.jpg",
-    thumb: "/images/aerial_compound.jpg",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 6,
     title: "Street Access",
     category: "Facility",
     description: "Direct asphalt access road",
     src: "/images/street_view.jpg",
-    thumb: "/images/street_view.jpg",
-    span: "md:col-span-2 md:row-span-1"
+    thumb: "/images/street_view.jpg"
+  },
+  {
+    id: 6,
+    title: "Aerial View",
+    category: "Yard & Compound",
+    description: "Elevated compound overview",
+    src: "/images/aerial_compound.jpg",
+    thumb: "/images/aerial_compound.jpg"
   }
 ];
 
