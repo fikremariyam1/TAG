@@ -119,14 +119,6 @@ export default function Navbar({ onBookClick }) {
                 <span>{language === 'en' ? 'አማርኛ' : 'EN'}</span>
               </button>
 
-              <a
-                href={`tel:${GARAGE_INFO.phoneRaw}`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-garage-surface hover:bg-garage-elevated text-garage-silver hover:text-garage-blue text-xs font-semibold tracking-wide border border-garage-border hover:border-garage-blue/50 transition-all"
-              >
-                <Phone className="w-3.5 h-3.5 text-garage-blue" />
-                <span className="whitespace-nowrap">{t.call}</span>
-              </a>
-
               <button
                 onClick={onBookClick}
                 className="relative inline-flex items-center justify-center gap-2 px-5 py-2 rounded bg-garage-red text-white text-xs font-semibold tracking-wide hover:bg-garage-redDark active:scale-95 transition-all focus:outline-none"
