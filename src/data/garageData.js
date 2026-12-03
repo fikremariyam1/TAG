@@ -243,11 +243,11 @@ export const GALLERY_IMAGES = [
   },
   {
     id: 5,
-    title: "Street Access",
+    title: "Garage Office",
     category: "Facility",
-    description: "Direct asphalt access road",
-    src: "/images/street_view.jpg",
-    thumb: "/images/street_view.jpg"
+    description: "Customer reception and office",
+    src: "/images/office.jpg",
+    thumb: "/images/office.jpg"
   },
   {
     id: 6,

@@ -17,37 +17,37 @@ export default function WorkshopGallery() {
       id: 1,
       title: "የሰርቪስ ክፍል",
       category: "ጋራዥ",
-      description: "የሃይድሮሊክ ማንሻ ሰርቪስ ክፍል"
+      description: "የሃይድሮሊክ ማንሻ ሰርቪስ"
     },
     {
       id: 2,
       title: "የጋራዥ ግቢ",
-      category: "የመኪና ማቆሚያ",
-      description: "የተሽከርካሪዎች ማቆሚያና ማስተናገጃ"
+      category: "ጋራዥ",
+      description: "የተሽከርካሪ መስሪያ ግቢ"
     },
     {
       id: 3,
-      title: "ዋናው መግቢያ",
-      category: "ህንፃና መግቢያ",
-      description: "የጋራዥ ህንፃና የደንበኞች መቀበያ"
+      title: "የጋራዥ ውጫዊ ገጽታ",
+      category: "ጋራዥ",
+      description: "ከመንገድ የሚታይ ህንፃ"
     },
     {
       id: 4,
-      title: "የጋራዥ ቅጥር",
+      title: "ዋናው መግቢያ",
       category: "ህንፃና መግቢያ",
-      description: "አስተማማኝ የጋራዥ ግቢ ገጽታ"
+      description: "የጋራዥ መግቢያና መቀበያ"
     },
     {
       id: 5,
-      title: "የአናት እይታ",
-      category: "የመኪና ማቆሚያ",
-      description: "አጠቃላይ የጋራዥ ግቢ እይታ"
+      title: "የጋራዥ ቢሮ",
+      category: "ህንፃና መግቢያ",
+      description: "የደንበኞች መቀበያ ቢሮ"
     },
     {
       id: 6,
-      title: "የመዳረሻ መንገድ",
-      category: "ህንፃና መግቢያ",
-      description: "ወደ ጋራጁ የሚወስደው መንገድ"
+      title: "የአናት እይታ",
+      category: "የመኪና ማቆሚያ",
+      description: "አጠቃላይ የግቢው እይታ"
     }
   ];
 
