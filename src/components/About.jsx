@@ -1,26 +1,34 @@
 import React, { useState } from 'react';
 import { Wrench, ArrowUpRight } from 'lucide-react';
-import { GARAGE_INFO } from '../data/garageData';
 import { useLanguage } from '../context/LanguageContext';
+import OptimizedImage from './OptimizedImage';
 
 export default function About({ onBookClick }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const [imageError, setImageError] = useState(false);
+
+  const aboutAlt =
+    language === 'am'
+      ? 'በጎንደር ቀበሌ 15 የሚገኘው የታደሰ አስፋው ጌታሁን ጋራዥ የተሽከርካሪ ጥገና አገልግሎት'
+      : 'Service bay with hydraulic lift at Tadesse Asfaw Getahun Garage in Kebele 15, Gondar, Ethiopia';
 
   return (
     <section id="about" className="py-20 lg:py-28 bg-garage-offwhite text-garage-charcoal relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Split Screen Grid or Full Width if Image Missing */}
         <div className={`grid grid-cols-1 ${!imageError ? 'lg:grid-cols-12' : 'max-w-4xl mx-auto'} gap-12 lg:gap-16 items-center`}>
-          
           {/* Left Column: Workshop Photography & Visual Badge */}
           {!imageError && (
             <div className="lg:col-span-5 relative">
               <div className="relative rounded overflow-hidden border-2 border-white bg-garage-charcoal">
-                <img
+                <OptimizedImage
                   src="/images/about.jpg"
-                  alt="Automotive workshop at Tadesse Asfaw Getahun Garage"
+                  webp="/images/about.webp"
+                  webp480="/images/about-480w.webp"
+                  alt={aboutAlt}
+                  width={768}
+                  height={1024}
+                  sizes="(max-width: 1024px) 100vw, 480px"
                   onError={() => setImageError(true)}
                   className="w-full h-[450px] sm:h-[520px] object-cover object-center transform hover:scale-105 transition-transform duration-700"
                 />
@@ -33,7 +41,7 @@ export default function About({ onBookClick }) {
                       <Wrench className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-heading font-bold italic text-base text-white uppercase tracking-wider">{t.about.floatingBadgeTitle}</h4>
+                      <h3 className="font-heading font-bold italic text-base text-white uppercase tracking-wider">{t.about.floatingBadgeTitle}</h3>
                       <p className="text-xs text-garage-silver">{t.about.floatingBadgeDesc}</p>
                     </div>
                   </div>
@@ -47,7 +55,6 @@ export default function About({ onBookClick }) {
 
           {/* Right Column: Text & Commitments */}
           <div className={!imageError ? 'lg:col-span-7' : 'w-full'}>
-            
             {/* Category tag */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-garage-silver/20 text-garage-charcoal font-semibold text-xs tracking-wider uppercase mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-garage-blue"></span>
@@ -86,11 +93,8 @@ export default function About({ onBookClick }) {
                 {t.about.btnViewServices}
               </a>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

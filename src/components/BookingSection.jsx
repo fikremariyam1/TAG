@@ -464,7 +464,7 @@ export default function BookingSection({ preselectedService }) {
                   <div>
                     <span className="block text-xs font-semibold uppercase text-garage-muted tracking-wider">{t.booking.workshopLocation}</span>
                     <span className="block font-heading font-bold italic text-lg text-white group-hover:text-garage-blue">
-                      {GARAGE_INFO.address}, {GARAGE_INFO.city}
+                      {GARAGE_INFO.fullAddress}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] text-garage-blue mt-1 font-medium">
                       <span>{t.booking.openGoogleMaps}</span>
@@ -482,9 +482,9 @@ export default function BookingSection({ preselectedService }) {
                   <Clock className="w-5 h-5 text-garage-blue" />
                 </div>
                 <div>
-                  <h4 className="font-heading font-bold italic text-xl text-garage-charcoal uppercase tracking-wider">
+                  <h3 className="font-heading font-bold italic text-xl text-garage-charcoal uppercase tracking-wider">
                     {t.booking.businessHoursTitle}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-neutral-500">{t.booking.businessHoursSub}</p>
                 </div>
               </div>
@@ -508,7 +508,7 @@ export default function BookingSection({ preselectedService }) {
               <div className="p-4 bg-garage-surface border-b border-garage-border flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-semibold text-white">
                   <MapPin className="w-4 h-4 text-garage-blue" />
-                  <span>Tadesse Asfaw Garage on Google Maps</span>
+                  <span>{GARAGE_INFO.name} — {GARAGE_INFO.fullAddress}</span>
                 </div>
                 <a
                   href={GARAGE_INFO.googleMapsUrl}
@@ -523,7 +523,7 @@ export default function BookingSection({ preselectedService }) {
               
               <div className="relative h-64 w-full bg-neutral-900">
                 <iframe
-                  title="Tadesse Asfaw Garage Google Maps Location"
+                  title="Tadesse Asfaw Getahun Garage Google Maps Location in Kebele 15, Gondar, Ethiopia"
                   src={GARAGE_INFO.googleMapsEmbed}
                   width="100%"
                   height="100%"

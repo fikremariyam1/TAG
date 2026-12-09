@@ -1,18 +1,30 @@
 import React from 'react';
-import { ArrowRight, Calendar, MessageSquare } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, MessageSquare } from 'lucide-react';
 import { GARAGE_INFO } from '../data/garageData';
 import { useLanguage } from '../context/LanguageContext';
+import OptimizedImage from './OptimizedImage';
 
 export default function Hero({ onBookClick }) {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+
+  const heroAlt =
+    language === 'am'
+      ? 'ታደሰ አስፋው ጌታሁን ጋራዥ በጎንደር ቀበሌ 15 የተሽከርካሪ ጥገና እና ሰርቪስ ግቢ'
+      : 'Tadesse Asfaw Getahun Garage automotive workshop in Kebele 15, Gondar, Ethiopia';
 
   return (
     <section id="home" className="relative min-h-[85vh] lg:min-h-[88vh] flex items-center bg-garage-dark overflow-hidden">
-      {/* Background Photography from /images/hero.jpg with dark overlay */}
+      {/* Background Photography from /images/hero.webp with dark overlay */}
       <div className="absolute inset-0 z-0">
-        <img
+        <OptimizedImage
           src="/images/hero.jpg"
-          alt="Tadesse Asfaw Getahun Garage Workshop"
+          webp="/images/hero.webp"
+          webp480="/images/hero-480w.webp"
+          alt={heroAlt}
+          width={768}
+          height={1024}
+          priority={true}
+          sizes="100vw"
           className="w-full h-full object-cover object-center filter brightness-[0.38] contrast-[1.1] scale-105"
         />
         {/* Darkening overlays for high contrast text readability */}
@@ -23,13 +35,18 @@ export default function Hero({ onBookClick }) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
         <div className="max-w-3xl">
-          
-          {/* Main Headline */}
+          {/* Local Location Eyebrow */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-garage-surface/90 border border-garage-border text-garage-silver text-xs font-semibold tracking-wider uppercase mb-5">
+            <MapPin className="w-3.5 h-3.5 text-garage-blue flex-shrink-0" />
+            <span>{t.hero.eyebrow}</span>
+          </div>
+
+          {/* Main Headline (Single H1 per page) */}
           <h1 className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold italic tracking-tight text-white uppercase leading-[1.1] sm:leading-[1.04] mb-6">
             <span className="block sm:inline">{t.hero.headlinePart1}</span>{' '}
             <span className="text-garage-blue block sm:inline">
-              <span className="block sm:inline">{t.hero.headlinePart2A || "Every make."}</span>{' '}
-              <span className="block sm:inline">{t.hero.headlinePart2B || "Every model."}</span>
+              <span className="block sm:inline">{t.hero.headlinePart2A}</span>{' '}
+              <span className="block sm:inline">{t.hero.headlinePart2B}</span>
             </span>
           </h1>
 
@@ -59,7 +76,6 @@ export default function Hero({ onBookClick }) {
               <span>{t.hero.btnWhatsApp}</span>
             </a>
           </div>
-
         </div>
       </div>
 

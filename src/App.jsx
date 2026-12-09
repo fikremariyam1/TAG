@@ -5,20 +5,36 @@ import About from './components/About';
 import Services from './components/Services';
 import WorkshopGallery from './components/WorkshopGallery';
 import ServiceProcess from './components/ServiceProcess';
+import GuidesSection from './components/GuidesSection';
 import BookingSection from './components/BookingSection';
 import Footer from './components/Footer';
+import ServiceDetailPage from './pages/ServiceDetailPage';
+import ServicesHubPage from './pages/ServicesHubPage';
+import GuidesHubPage from './pages/GuidesHubPage';
+import GuideDetailPage from './pages/GuideDetailPage';
+import NotFoundPage from './pages/NotFoundPage';
 import { MessageSquare, Phone, Calendar, MapPin } from 'lucide-react';
 import { GARAGE_INFO } from './data/garageData';
 import { useLanguage } from './context/LanguageContext';
+import { useRouter } from './context/RouterContext';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState('');
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { route, navigate } = useRouter();
+
+  const homeBase = language === 'am' ? '/am/' : '/';
 
   const scrollToBooking = (serviceName = '') => {
     if (serviceName) {
       setSelectedService(serviceName);
     }
+
+    if (route.type !== 'home') {
+      navigate('/#contact');
+      return;
+    }
+
     const element = document.getElementById('contact');
     if (element) {
       const headerOffset = 80;
@@ -31,16 +47,30 @@ export default function App() {
     }
   };
 
-  const scrollToServices = () => {
-    const element = document.getElementById('services');
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+  const renderContent = () => {
+    switch (route.type) {
+      case 'home':
+        return (
+          <>
+            <Hero onBookClick={() => scrollToBooking()} />
+            <About onBookClick={() => scrollToBooking('Vehicle Inspection')} />
+            <Services onSelectService={(serviceTitle) => scrollToBooking(serviceTitle)} />
+            <WorkshopGallery />
+            <ServiceProcess onBookClick={() => scrollToBooking()} />
+            <GuidesSection />
+            <BookingSection preselectedService={selectedService} />
+          </>
+        );
+      case 'services-hub':
+        return <ServicesHubPage onBookService={(serviceTitle) => scrollToBooking(serviceTitle)} />;
+      case 'service':
+        return <ServiceDetailPage service={route.service} onBookService={(serviceTitle) => scrollToBooking(serviceTitle)} />;
+      case 'guides-hub':
+        return <GuidesHubPage />;
+      case 'guide':
+        return <GuideDetailPage article={route.article} onBookService={(serviceTitle) => scrollToBooking(serviceTitle)} />;
+      default:
+        return <NotFoundPage />;
     }
   };
 
@@ -49,36 +79,8 @@ export default function App() {
       {/* Navigation */}
       <Navbar onBookClick={() => scrollToBooking()} />
 
-      {/* Main Sections */}
-      <main className="flex-grow">
-        {/* 1. Hero Section */}
-        <Hero 
-          onBookClick={() => scrollToBooking()} 
-        />
-
-        {/* 2. About Us Section */}
-        <About 
-          onBookClick={() => scrollToBooking("Vehicle Inspection")} 
-        />
-
-        {/* 3. Services Section */}
-        <Services 
-          onSelectService={(serviceTitle) => scrollToBooking(serviceTitle)} 
-        />
-
-        {/* 4. Our Workshop Gallery */}
-        <WorkshopGallery />
-
-        {/* 5. Our Service Process */}
-        <ServiceProcess 
-          onBookClick={() => scrollToBooking()} 
-        />
-
-        {/* 6. Contact & Booking Form */}
-        <BookingSection 
-          preselectedService={selectedService} 
-        />
-      </main>
+      {/* Main Content */}
+      <main className="flex-grow">{renderContent()}</main>
 
       {/* Footer */}
       <Footer onBookClick={() => scrollToBooking()} />
@@ -131,7 +133,7 @@ export default function App() {
         </a>
 
         <button
-          onClick={() => scrollToBooking()}
+          onClick={() => (route.type === 'home' ? scrollToBooking() : navigate(`${homeBase}#contact`))}
           className="flex-[1.5] flex items-center justify-center gap-1 py-2 px-2 rounded bg-garage-red text-white font-bold text-xs active:bg-garage-redDark"
         >
           <Calendar className="w-3.5 h-3.5" />

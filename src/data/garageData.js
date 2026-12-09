@@ -3,11 +3,15 @@
 export const GARAGE_INFO = {
   name: "Tadesse Asfaw Getahun Garage",
   shortName: "Tadesse Garage",
-  tagline: "Expert Care for Every Vehicle.",
+  tagline: "Reliable Automotive Repair & Maintenance in Gondar, Ethiopia.",
   subTagline: "Professional Automotive Care. Every Make. Every Model.",
   category: "Automotive Repair & Maintenance",
-  
-  // Real Verified Contact & Location Information
+
+  // Canonical Domain
+  website: "https://tadessegarage.pro.et/",
+  canonicalOrigin: "https://tadessegarage.pro.et",
+
+  // Real Verified Contact & Location Information (NAP)
   phone: "+251 91 196 3302",
   phoneRaw: "+251911963302",
   whatsappNumber: "+251911963302",
@@ -19,18 +23,21 @@ export const GARAGE_INFO = {
     lat: 12.6195685,
     lng: 37.4618053
   },
-  address: "Tadesse Asfaw Garage, Gondar",
+  streetAddress: "Kebele 15",
+  locality: "Gondar",
+  region: "Amhara",
+  country: "Ethiopia",
+  countryCode: "ET",
+  address: "Kebele 15, Gondar",
   city: "Ethiopia",
-  
+  fullAddress: "Kebele 15, Gondar, Ethiopia",
+
   // Official Business Hours (International Time)
-  openingHoursDisplay: "Every Day: 8:00 AM – 6:00 PM (International Time)",
-  hoursSchedule: "Monday to Sunday: 8:00 AM – 6:00 PM (International Time)",
-  
-  socials: {
-    facebook: "https://facebook.com",
-    telegram: "https://t.me",
-    instagram: "https://instagram.com"
-  }
+  openingHoursDisplay: "Every Day: 8:00 AM – 6:00 PM",
+  hoursSchedule: "Monday to Sunday: 8:00 AM – 6:00 PM",
+
+  // Only verified external profiles (no generic placeholder social URLs)
+  verifiedProfiles: []
 };
 
 export const SERVICES = [
@@ -214,48 +221,84 @@ export const GALLERY_IMAGES = [
     title: "Service Bay",
     category: "Workshop Facility",
     description: "Service bay with hydraulic lift",
+    alt: "Service bay with hydraulic lift inside Tadesse Asfaw Getahun Garage in Gondar, Ethiopia",
+    altAm: "በጎንደር ታደሰ አስፋው ጌታሁን ጋራዥ ውስጥ የሚገኝ የሃይድሮሊክ ማንሻ ሰርቪስ ክፍል",
     src: "/images/service_bay.jpg",
-    thumb: "/images/service_bay.jpg"
+    webp: "/images/service_bay.webp",
+    webp480: "/images/service_bay-480w.webp",
+    thumb: "/images/service_bay-480w.webp",
+    width: 768,
+    height: 1024
   },
   {
     id: 2,
     title: "Workshop Yard",
     category: "Workshop Facility",
     description: "Vehicle holding and service yard",
+    alt: "Vehicle service and holding yard at Tadesse Asfaw Getahun Garage in Kebele 15, Gondar",
+    altAm: "በጎንደር ቀበሌ 15 የሚገኘው የታደሰ አስፋው ጌታሁን ጋራዥ የተሽከርካሪ መስሪያ ግቢ",
     src: "/images/workshop_yard.jpg",
-    thumb: "/images/workshop_yard.jpg"
+    webp: "/images/workshop_yard.webp",
+    webp480: "/images/workshop_yard-480w.webp",
+    thumb: "/images/workshop_yard-480w.webp",
+    width: 768,
+    height: 1024
   },
   {
     id: 3,
     title: "Workshop Exterior",
     category: "Workshop Facility",
     description: "Workshop building from the road",
+    alt: "Tadesse Asfaw Getahun Garage workshop exterior view in Kebele 15, Gondar, Ethiopia",
+    altAm: "ከመንገድ የሚታይ የታደሰ አስፋው ጌታሁን ጋራዥ ውጫዊ ገጽታ በጎንደር",
     src: "/images/compound_view.jpg",
-    thumb: "/images/compound_view.jpg"
+    webp: "/images/compound_view.webp",
+    webp480: "/images/compound_view-480w.webp",
+    thumb: "/images/compound_view-480w.webp",
+    width: 1024,
+    height: 768
   },
   {
     id: 4,
     title: "Main Entrance",
     category: "Facility",
     description: "Facility reception and parts entrance",
+    alt: "Main entrance and customer reception area at Tadesse Asfaw Getahun Garage in Gondar",
+    altAm: "በጎንደር የሚገኘው የታደሰ አስፋው ጌታሁን ጋራዥ ዋና መግቢያ",
     src: "/images/facility_entrance.jpg",
-    thumb: "/images/facility_entrance.jpg"
+    webp: "/images/facility_entrance.webp",
+    webp480: "/images/facility_entrance-480w.webp",
+    thumb: "/images/facility_entrance-480w.webp",
+    width: 768,
+    height: 1024
   },
   {
     id: 5,
     title: "Garage Office",
     category: "Facility",
     description: "Customer reception and office",
+    alt: "Customer service and reception office at Tadesse Asfaw Getahun Garage in Gondar, Ethiopia",
+    altAm: "የደንበኞች መቀበያ ቢሮ በታደሰ አስፋው ጌታሁን ጋራዥ ጎንደር",
     src: "/images/office.jpg",
-    thumb: "/images/office.jpg"
+    webp: "/images/office.webp",
+    webp480: "/images/office-480w.webp",
+    thumb: "/images/office-480w.webp",
+    width: 1024,
+    height: 768
   },
   {
     id: 6,
     title: "Aerial View",
     category: "Yard & Compound",
     description: "Elevated compound overview",
+    alt: "Elevated overview of Tadesse Asfaw Getahun Garage compound in Gondar, Ethiopia",
+    altAm: "የታደሰ አስፋው ጌታሁን ጋራዥ አጠቃላይ የግቢው እይታ በጎንደር",
     src: "/images/aerial_compound.jpg",
-    thumb: "/images/aerial_compound.jpg"
+    webp: "/images/aerial_compound.webp",
+    webp480: "/images/aerial_compound-480w.webp",
+    thumb: "/images/aerial_compound-480w.webp",
+    width: 768,
+    height: 1024
   }
 ];
 

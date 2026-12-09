@@ -2,52 +2,54 @@ import React, { useState } from 'react';
 import { GALLERY_IMAGES } from '../data/garageData';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import OptimizedImage from './OptimizedImage';
 
 export default function WorkshopGallery() {
   const { language, t } = useLanguage();
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const [activeFilter, setActiveFilter] = useState('All');
 
-  const categories = language === 'am'
-    ? ['ሁሉም', 'ጋራዥ', 'ህንፃና መግቢያ', 'የመኪና ማቆሚያ']
-    : ['All', 'Workshop Facility', 'Facility', 'Yard & Compound'];
+  const categories =
+    language === 'am'
+      ? ['ሁሉም', 'ጋራዥ', 'ህንፃና መግቢያ', 'የመኪና ማቆሚያ']
+      : ['All', 'Workshop Facility', 'Facility', 'Yard & Compound'];
 
   const amharicGallery = [
     {
       id: 1,
-      title: "የሰርቪስ ክፍል",
-      category: "ጋራዥ",
-      description: "የሃይድሮሊክ ማንሻ ሰርቪስ"
+      title: 'የሰርቪስ ክፍል',
+      category: 'ጋራዥ',
+      description: 'የሃይድሮሊክ ማንሻ ሰርቪስ'
     },
     {
       id: 2,
-      title: "የጋራዥ ግቢ",
-      category: "ጋራዥ",
-      description: "የተሽከርካሪ መስሪያ ግቢ"
+      title: 'የጋራዥ ግቢ',
+      category: 'ጋራዥ',
+      description: 'የተሽከርካሪ መስሪያ ግቢ'
     },
     {
       id: 3,
-      title: "የጋራዥ ውጫዊ ገጽታ",
-      category: "ጋራዥ",
-      description: "ከመንገድ የሚታይ ህንፃ"
+      title: 'የጋራዥ ውጫዊ ገጽታ',
+      category: 'ጋራዥ',
+      description: 'ከመንገድ የሚታይ ህንፃ'
     },
     {
       id: 4,
-      title: "ዋናው መግቢያ",
-      category: "ህንፃና መግቢያ",
-      description: "የጋራዥ መግቢያና መቀበያ"
+      title: 'ዋናው መግቢያ',
+      category: 'ህንፃና መግቢያ',
+      description: 'የጋራዥ መግቢያና መቀበያ'
     },
     {
       id: 5,
-      title: "የጋራዥ ቢሮ",
-      category: "ህንፃና መግቢያ",
-      description: "የደንበኞች መቀበያ ቢሮ"
+      title: 'የጋራዥ ቢሮ',
+      category: 'ህንፃና መግቢያ',
+      description: 'የደንበኞች መቀበያ ቢሮ'
     },
     {
       id: 6,
-      title: "የአናት እይታ",
-      category: "የመኪና ማቆሚያ",
-      description: "አጠቃላይ የግቢው እይታ"
+      title: 'የአናት እይታ',
+      category: 'የመኪና ማቆሚያ',
+      description: 'አጠቃላይ የግቢው እይታ'
     }
   ];
 
@@ -57,19 +59,20 @@ export default function WorkshopGallery() {
         ...img,
         title: amharicGallery[index].title,
         category: amharicGallery[index].category,
-        description: amharicGallery[index].description
+        description: amharicGallery[index].description,
+        resolvedAlt: img.altAm || img.alt
       };
     }
-    return img;
+    return {
+      ...img,
+      resolvedAlt: img.alt || img.title
+    };
   };
 
   const processedImages = GALLERY_IMAGES.map(getImageData);
 
-  const filteredImages = processedImages.filter(img => {
+  const filteredImages = processedImages.filter((img) => {
     if (activeFilter === 'All' || activeFilter === 'ሁሉም') return true;
-    if (language === 'am') {
-      return img.category === activeFilter;
-    }
     return img.category === activeFilter;
   });
 
@@ -98,7 +101,6 @@ export default function WorkshopGallery() {
   return (
     <section id="workshop" className="py-20 lg:py-28 bg-garage-offwhite text-garage-charcoal relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
@@ -143,11 +145,14 @@ export default function WorkshopGallery() {
               onClick={() => openLightbox(idx)}
               className="group relative rounded overflow-hidden cursor-pointer bg-garage-dark border border-garage-border hover:border-garage-blue transition-all duration-300 h-72 sm:h-80"
             >
-              {/* Image */}
-              <img
+              <OptimizedImage
                 src={image.src}
-                alt={image.title}
-                loading="lazy"
+                webp={image.webp}
+                webp480={image.webp480}
+                alt={image.resolvedAlt}
+                width={image.width}
+                height={image.height}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                 className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 filter brightness-95 group-hover:brightness-105"
               />
 
@@ -174,16 +179,14 @@ export default function WorkshopGallery() {
             </div>
           ))}
         </div>
-
       </div>
 
       {/* Interactive Lightbox Modal */}
       {selectedImageIndex !== null && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           onClick={closeLightbox}
         >
-          {/* Close button */}
           <button
             onClick={closeLightbox}
             className="absolute top-5 right-5 p-3 rounded bg-garage-surface text-white hover:text-garage-blue border border-garage-border transition-colors z-50"
@@ -192,7 +195,6 @@ export default function WorkshopGallery() {
             <X className="w-6 h-6" />
           </button>
 
-          {/* Prev button */}
           <button
             onClick={(e) => { e.stopPropagation(); prevImage(); }}
             className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded bg-garage-surface/80 hover:bg-garage-surface text-white border border-garage-border transition-all z-50 hover:text-garage-blue"
@@ -201,7 +203,6 @@ export default function WorkshopGallery() {
             <ChevronLeft className="w-6 h-6" />
           </button>
 
-          {/* Next button */}
           <button
             onClick={(e) => { e.stopPropagation(); nextImage(); }}
             className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded bg-garage-surface/80 hover:bg-garage-surface text-white border border-garage-border transition-all z-50 hover:text-garage-blue"
@@ -210,20 +211,23 @@ export default function WorkshopGallery() {
             <ChevronRight className="w-6 h-6" />
           </button>
 
-          {/* Modal Container */}
-          <div 
+          <div
             className="relative max-w-5xl w-full max-h-[90vh] bg-garage-charcoal rounded overflow-hidden border border-garage-border flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative flex-1 bg-black flex items-center justify-center min-h-[300px] max-h-[70vh] overflow-hidden">
-              <img
+              <OptimizedImage
                 src={filteredImages[selectedImageIndex].src}
-                alt={filteredImages[selectedImageIndex].title}
+                webp={filteredImages[selectedImageIndex].webp}
+                alt={filteredImages[selectedImageIndex].resolvedAlt}
+                width={filteredImages[selectedImageIndex].width}
+                height={filteredImages[selectedImageIndex].height}
+                priority={true}
+                sizes="90vw"
                 className="max-h-full max-w-full object-contain"
               />
             </div>
 
-            {/* Lightbox Footer Info */}
             <div className="p-5 sm:p-6 bg-garage-surface border-t border-garage-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -234,9 +238,9 @@ export default function WorkshopGallery() {
                     Photo {selectedImageIndex + 1} of {filteredImages.length}
                   </span>
                 </div>
-                <h4 className="font-heading font-bold italic text-xl text-white uppercase tracking-wider">
+                <h3 className="font-heading font-bold italic text-xl text-white uppercase tracking-wider">
                   {filteredImages[selectedImageIndex].title}
-                </h4>
+                </h3>
                 <p className="text-xs sm:text-sm text-garage-silver mt-1">
                   {filteredImages[selectedImageIndex].description}
                 </p>

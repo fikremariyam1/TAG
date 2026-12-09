@@ -17,22 +17,23 @@ export const translations = {
 
     // Hero
     hero: {
-      headlinePart1: "Honest repairs.",
-      headlinePart2: "Every make. Every model.",
-      headlinePart2A: "Every make.",
-      headlinePart2B: "Every model.",
-      paragraph: "Diagnostics, servicing and repairs in Gondar. Open every day, 8:00 AM to 6:00 PM.",
+      eyebrow: "Kebele 15, Gondar, Ethiopia • Open Every Day 8:00 AM – 6:00 PM",
+      headlinePart1: "Reliable Automotive Repair",
+      headlinePart2: "& Maintenance in Gondar, Ethiopia",
+      headlinePart2A: "& Maintenance",
+      headlinePart2B: "in Gondar, Ethiopia",
+      paragraph: "Tadesse Asfaw Getahun Garage is an automotive service center in Kebele 15, Gondar, providing computer diagnostics, routine servicing, and honest car repair for every make and model across Ethiopia.",
       btnBook: "Book a service",
       btnWhatsApp: "WhatsApp us",
     },
 
     // About Us
     about: {
-      tag: "About Our Workshop",
+      tag: "About Our Gondar Workshop",
       headingPart1: "Keeping Your Vehicle",
       headingPart2: "at Its Best.",
-      p1: "Tadesse Asfaw Getahun Garage is a full-service automotive workshop committed to delivering reliable vehicle maintenance and precision repair services. We believe that every vehicle owner deserves access to trustworthy, transparent, and technically sound automotive care.",
-      p2: "Whether your car requires routine factory-scheduled fluid changes, computerized sensor diagnosis, or complex mechanical restoration, our team approaches every task with rigorous attention to detail and honest communication.",
+      p1: "Tadesse Asfaw Getahun Garage is a full-service car repair garage in Kebele 15, Gondar, Ethiopia, delivering reliable vehicle maintenance, engine repair, brake and suspension servicing, and computer diagnostics. Every vehicle owner deserves trustworthy, transparent, and technically sound automotive care.",
+      p2: "Whether your car needs routine oil and filter replacement, OBD-II sensor diagnostics, electrical troubleshooting, or complete mechanical restoration, our Gondar workshop serves sedans, SUVs, pickups, and commercial vehicles of every make and model.",
       floatingBadgeTitle: "Full-Service Automotive Workshop",
       floatingBadgeDesc: "Equipped for diagnostics, mechanical repairs & servicing",
       commitments: [
@@ -196,8 +197,8 @@ export const translations = {
 
     // Footer
     footer: {
-      desc: "Full-service automotive workshop offering expert vehicle maintenance, computer diagnostics, mechanical repairs, and comprehensive auto servicing for all car makes and models in Gondar.",
-      slogan: "Honest repairs. Every make. Every model.",
+      desc: "Tadesse Asfaw Getahun Garage is a full-service auto repair shop in Kebele 15, Gondar, Ethiopia offering vehicle maintenance, computer diagnostics, engine repair, brake service, and electrical troubleshooting for all car makes and models.",
+      slogan: "Honest repairs in Gondar. Every make. Every model.",
       openingHoursTitle: "Opening Hours:",
       navTitle: "Navigation",
       servicesTitle: "Core Services",
@@ -234,11 +235,12 @@ export const translations = {
 
     // Hero
     hero: {
-      headlinePart1: "ታማኝ ጥገና።",
-      headlinePart2: "ለሁሉም ዓይነት መኪና።",
-      headlinePart2A: "ለሁሉም ዓይነት።",
-      headlinePart2B: "ለሁሉም ሞዴል።",
-      paragraph: "በጎንደር የተሟላ የመኪና ምርመራ፣ ሰርቪስ እና አስተማማኝ የጥገና አገልግሎት። በየቀኑ ከ8:00 AM እስከ 6:00 PM ክፍት ነው።",
+      eyebrow: "ቀበሌ 15፣ ጎንደር፣ ኢትዮጵያ • በየቀኑ 8:00 AM – 6:00 PM ክፍት ነው",
+      headlinePart1: "አስተማማኝ የመኪና ጥገናና",
+      headlinePart2: "ሰርቪስ በጎንደር፣ ኢትዮጵያ",
+      headlinePart2A: "ሰርቪስ በጎንደር፣",
+      headlinePart2B: "ኢትዮጵያ",
+      paragraph: "ታደሰ አስፋው ጌታሁን ጋራዥ በጎንደር ቀበሌ 15 የሚገኝ የተሟላ የመኪና ጋራዥ ሲሆን፣ ለሁሉም ዓይነት ተሽከርካሪዎች የኮምፒውተር ምርመራ፣ የመኪና ሰርቪስ እና ታማኝ የመኪና ጥገና አገልግሎት ይሰጣል።",
       btnBook: "ቀጠሮ ይያዙ",
       btnWhatsApp: "በዋትስአፕ ያግኙን",
     },
@@ -413,8 +415,8 @@ export const translations = {
 
     // Footer
     footer: {
-      desc: "በአዲስ አበባ የተሟላ የመኪና ሰርቪስ፣ የኮምፒውተር ዲያግኖስቲክስ እና የሜካኒካል ጥገና የሚሰጥ አስተማማኝ ጋራዥ። ለሁሉም ዓይነት ተሽከርካሪዎች አገልግሎት እንሰጣለን።",
-      slogan: "ታማኝ ጥገና። ለሁሉም ዓይነት መኪና።",
+      desc: "ታደሰ አስፋው ጌታሁን ጋራዥ በጎንደር ቀበሌ 15 የተሟላ የመኪና ሰርቪስ፣ የኮምፒውተር ዲያግኖስቲክስ እና የሜካኒካል የመኪና ጥገና የሚሰጥ አስተማማኝ የመኪና ጋራዥ ነው። ለሁሉም ዓይነት ተሽከርካሪዎች አገልግሎት እንሰጣለን።",
+      slogan: "ታማኝ የመኪና ጥገና በጎንደር። ለሁሉም ዓይነት መኪና።",
       openingHoursTitle: "የሥራ ሰዓት፡",
       navTitle: "ፈጣን ማውጫ",
       servicesTitle: "ዋና ዋና አገልግሎቶች",

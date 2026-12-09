@@ -1,13 +1,26 @@
 import React from 'react';
-import { GARAGE_INFO, SERVICES } from '../data/garageData';
-import { 
-  Phone, MapPin, MessageSquare, ArrowUp, 
-  ShieldCheck, Clock, ExternalLink, Mail 
+import { GARAGE_INFO } from '../data/garageData';
+import { GUIDE_ARTICLES, SERVICE_PAGES } from '../data/seoData';
+import {
+  Phone,
+  MapPin,
+  MessageSquare,
+  ArrowUp,
+  ShieldCheck,
+  Clock,
+  ExternalLink,
+  Mail,
+  Globe
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useRouter } from '../context/RouterContext';
+import OptimizedImage from './OptimizedImage';
 
 export default function Footer({ onBookClick }) {
   const { language, t } = useLanguage();
+  const { navigate } = useRouter();
+
+  const homeBase = language === 'am' ? '/am/' : '/';
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -16,23 +29,18 @@ export default function Footer({ onBookClick }) {
     });
   };
 
-  const navLinks = [
-    { name: t.nav.home, href: '#home' },
-    { name: t.nav.about, href: '#about' },
-    { name: t.nav.services, href: '#services' },
-    { name: t.nav.workshop, href: '#workshop' },
-    { name: t.nav.process, href: '#process' },
-    { name: t.nav.contact, href: '#contact' },
-  ];
+  const handleLinkClick = (e, target) => {
+    e.preventDefault();
+    navigate(target);
+  };
 
-  const amharicServices = [
-    "ጠቅላላ የተሽከርካሪ ሰርቪስ",
-    "በኮምፒውተር የታገዘ የሞተር ምርመራ",
-    "የሞተር ጥገናና ኦቨርሆል",
-    "የትራንስሚሽንና ፍሪሲዮን ጥገና",
-    "የፍሬን ሲስተም ፍተሻና ጥገና",
-    "የኤሌክትሪክና ዳሳሽ ምርመራ",
-    "የሳስፔንሽንና መሪ ጥገና"
+  const navLinks = [
+    { name: t.nav.home, href: homeBase },
+    { name: t.nav.about, href: `${homeBase}#about` },
+    { name: t.nav.services, href: '/services/' },
+    { name: t.nav.workshop, href: `${homeBase}#workshop` },
+    { name: language === 'am' ? 'መመሪያዎች' : 'Maintenance Guides', href: '/guides/' },
+    { name: t.nav.contact, href: `${homeBase}#contact` }
   ];
 
   return (
@@ -42,13 +50,16 @@ export default function Footer({ onBookClick }) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 mb-16">
-          
           {/* Brand Logo & Mission (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
-            <a href="#home" className="inline-block focus:outline-none">
-              <img
+            <a href={homeBase} onClick={(e) => handleLinkClick(e, homeBase)} className="inline-block focus:outline-none">
+              <OptimizedImage
                 src="/images/logo.png"
-                alt="Tadesse Asfaw Getahun Garage"
+                webp="/images/logo.webp"
+                alt="Tadesse Asfaw Getahun Garage logo"
+                width={512}
+                height={171}
+                sizes="180px"
                 className="h-14 w-auto object-contain block"
               />
             </a>
@@ -69,19 +80,30 @@ export default function Footer({ onBookClick }) {
                   <span className="text-garage-silver">{GARAGE_INFO.openingHoursDisplay}</span>
                 </div>
               </div>
+              <div className="pt-1">
+                <a
+                  href={language === 'en' ? '/am/' : '/'}
+                  onClick={(e) => handleLinkClick(e, language === 'en' ? '/am/' : '/')}
+                  className="inline-flex items-center gap-1.5 text-garage-blue hover:underline font-medium"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{language === 'en' ? 'በአማርኛ ይመልከቱ (Amharic)' : 'View English Version'}</span>
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Quick Navigation (2 cols) */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="font-heading font-bold italic text-xl tracking-wider uppercase text-white border-b border-garage-border pb-2">
+            <h3 className="font-heading font-bold italic text-xl tracking-wider uppercase text-white border-b border-garage-border pb-2">
               {t.footer.navTitle}
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
                     className="text-garage-silver hover:text-garage-blue transition-colors inline-block"
                   >
                     {link.name}
@@ -89,23 +111,39 @@ export default function Footer({ onBookClick }) {
                 </li>
               ))}
             </ul>
+
+            <h3 className="font-heading font-bold italic text-base tracking-wider uppercase text-white pt-3 border-b border-garage-border pb-1.5">
+              {language === 'am' ? 'ጠቃሚ መመሪያዎች' : 'Car Care Guides'}
+            </h3>
+            <ul className="space-y-1.5 text-xs">
+              {GUIDE_ARTICLES.map((g) => (
+                <li key={g.slug}>
+                  <a
+                    href={g.path}
+                    onClick={(e) => handleLinkClick(e, g.path)}
+                    className="text-garage-muted hover:text-garage-blue transition-colors block truncate"
+                  >
+                    {g.h1}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Featured Services (3 cols) */}
+          {/* Dedicated Service Pages (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="font-heading font-bold italic text-xl tracking-wider uppercase text-white border-b border-garage-border pb-2">
+            <h3 className="font-heading font-bold italic text-xl tracking-wider uppercase text-white border-b border-garage-border pb-2">
               {t.footer.servicesTitle}
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs sm:text-sm">
-              {SERVICES.slice(0, 7).map((service, index) => (
-                <li key={service.id}>
+              {SERVICE_PAGES.map((service) => (
+                <li key={service.slug}>
                   <a
-                    href="#services"
+                    href={service.path}
+                    onClick={(e) => handleLinkClick(e, service.path)}
                     className="text-garage-silver hover:text-white transition-colors flex items-center justify-between group"
                   >
-                    <span className="truncate">
-                      {language === 'am' ? amharicServices[index] : service.title}
-                    </span>
+                    <span className="truncate">{service.name}</span>
                     <span className="text-[10px] text-garage-muted group-hover:text-garage-blue">→</span>
                   </a>
                 </li>
@@ -115,12 +153,11 @@ export default function Footer({ onBookClick }) {
 
           {/* Contact & Location (3 cols) */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="font-heading font-bold italic text-xl tracking-wider uppercase text-white border-b border-garage-border pb-2">
+            <h3 className="font-heading font-bold italic text-xl tracking-wider uppercase text-white border-b border-garage-border pb-2">
               {t.footer.contactTitle}
-            </h4>
-            
+            </h3>
+
             <div className="space-y-3 text-xs sm:text-sm">
-              {/* Clickable Phone Number */}
               <a
                 href={`tel:${GARAGE_INFO.phoneRaw}`}
                 className="flex items-center gap-2.5 text-white hover:text-garage-blue transition-colors font-medium group"
@@ -129,7 +166,6 @@ export default function Footer({ onBookClick }) {
                 <span className="group-hover:underline">{GARAGE_INFO.phone}</span>
               </a>
 
-              {/* Clickable WhatsApp */}
               <a
                 href={GARAGE_INFO.whatsappLink}
                 target="_blank"
@@ -140,7 +176,6 @@ export default function Footer({ onBookClick }) {
                 <span>WhatsApp: {GARAGE_INFO.phone}</span>
               </a>
 
-              {/* Clickable Email */}
               <a
                 href={`mailto:${GARAGE_INFO.email}`}
                 className="flex items-center gap-2.5 text-garage-silver hover:text-garage-blue transition-colors font-medium group"
@@ -149,7 +184,6 @@ export default function Footer({ onBookClick }) {
                 <span className="truncate group-hover:underline">{GARAGE_INFO.email}</span>
               </a>
 
-              {/* Clickable Google Maps */}
               <a
                 href={GARAGE_INFO.googleMapsUrl}
                 target="_blank"
@@ -159,7 +193,7 @@ export default function Footer({ onBookClick }) {
                 <MapPin className="w-4 h-4 text-garage-blue flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="block text-white font-medium group-hover:underline">
-                    {GARAGE_INFO.address}, {GARAGE_INFO.city}
+                    {GARAGE_INFO.fullAddress}
                   </span>
                   <span className="text-[11px] text-garage-silver flex items-center gap-1 mt-0.5">
                     <span>View on Google Maps</span>
@@ -169,7 +203,6 @@ export default function Footer({ onBookClick }) {
               </a>
             </div>
 
-            {/* Primary "Book" button */}
             <div className="pt-2">
               <button
                 onClick={onBookClick}
@@ -179,13 +212,12 @@ export default function Footer({ onBookClick }) {
               </button>
             </div>
           </div>
-
         </div>
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-garage-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-garage-muted">
           <div>
-            © {new Date().getFullYear()} <strong>{GARAGE_INFO.name}</strong>. {t.footer.rights}
+            © {new Date().getFullYear()} <strong>{GARAGE_INFO.name}</strong> • {GARAGE_INFO.fullAddress}. {t.footer.rights}
           </div>
 
           <div className="flex items-center gap-6">
@@ -202,7 +234,6 @@ export default function Footer({ onBookClick }) {
             </button>
           </div>
         </div>
-
       </div>
     </footer>
   );

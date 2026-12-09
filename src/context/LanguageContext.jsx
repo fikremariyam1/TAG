@@ -1,36 +1,30 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext } from 'react';
 import { translations } from '../data/translations';
+import { useRouter } from './RouterContext';
 
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguageState] = useState(() => {
-    try {
-      const saved = localStorage.getItem('tadesse_garage_lang');
-      return saved === 'am' ? 'am' : 'en';
-    } catch {
-      return 'en';
-    }
-  });
+  const { route, navigate } = useRouter();
+  const language = route.lang === 'am' ? 'am' : 'en';
 
   const setLanguage = (lang) => {
-    setLanguageState(lang);
-    try {
-      localStorage.setItem('tadesse_garage_lang', lang);
-    } catch {
-      // ignore
+    if (lang === 'am') {
+      navigate('/am/');
+    } else {
+      navigate('/');
     }
   };
 
   const toggleLanguage = () => {
-    setLanguage(language === 'en' ? 'am' : 'en');
+    if (language === 'en') {
+      navigate('/am/');
+    } else {
+      navigate('/');
+    }
   };
 
   const t = translations[language] || translations.en;
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t }}>
