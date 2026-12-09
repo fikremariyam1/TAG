@@ -23,6 +23,9 @@ const errors = [];
 
 for (const file of htmlFiles) {
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
+  if (/^google[a-f0-9]+\.html$/i.test(rel)) {
+    continue;
+  }
   const html = fs.readFileSync(file, 'utf8');
   const is404 = rel === '404.html';
 
