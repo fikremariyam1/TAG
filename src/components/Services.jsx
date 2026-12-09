@@ -30,7 +30,7 @@ export default function Services({ onSelectService }) {
       category: "ሜካኒካል"
     },
     "transmission-repair": {
-      title: "የትራንስሚሽንና ማርሽ ጥገና",
+      title: "የትራንስሚሽንና ፍሪሲዮን ጥገና",
       desc: "የማኑዋል፣ አውቶማቲክ እና ሲቪቲ ማርሽ ሳጥን ጥገና፣ የዘይት ቅየራ እና የፍሪሲዮን ዲስክ መቀየር።",
       category: "ሜካኒካል"
     },
