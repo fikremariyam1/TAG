@@ -11,7 +11,7 @@ export function buildAutoRepairEntity(lang = 'en') {
     name: GARAGE_INFO.name,
     alternateName: lang === 'am' ? 'ታደሰ አስፋው ጌታሁን ጋራዥ' : GARAGE_INFO.shortName,
     url: `${CANONICAL_ORIGIN}/`,
-    logo: `${CANONICAL_ORIGIN}/images/logo.png`,
+    logo: `${CANONICAL_ORIGIN}/favicon-512x512.png`,
     image: [
       `${CANONICAL_ORIGIN}/images/compound_view.jpg`,
       `${CANONICAL_ORIGIN}/images/service_bay.jpg`,
@@ -79,6 +79,7 @@ export function buildWebSiteEntity() {
     '@id': WEBSITE_ID,
     url: `${CANONICAL_ORIGIN}/`,
     name: GARAGE_INFO.name,
+    alternateName: [GARAGE_INFO.shortName, 'ታደሰ አስፋው ጌታሁን ጋራዥ'],
     inLanguage: ['en', 'am'],
     publisher: {
       '@id': AUTO_REPAIR_ID
